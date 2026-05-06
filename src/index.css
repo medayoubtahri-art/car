@@ -1,0 +1,240 @@
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
+@import 'leaflet/dist/leaflet.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* SmartBus Gabes Design System
+   Inspired by Tunisian Mediterranean palette: deep sea blue + warm desert sun
+   All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 215 45% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 45% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 45% 12%;
+
+    /* Mediterranean deep blue */
+    --primary: 205 85% 32%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 200 90% 50%;
+
+    /* Soft sky */
+    --secondary: 200 50% 94%;
+    --secondary-foreground: 205 85% 25%;
+
+    --muted: 210 30% 95%;
+    --muted-foreground: 215 18% 45%;
+
+    /* Warm desert sun (accent for live/active) */
+    --accent: 25 95% 55%;
+    --accent-foreground: 0 0% 100%;
+    --accent-glow: 35 100% 65%;
+
+    /* Success green for on-time */
+    --success: 145 65% 42%;
+    --success-foreground: 0 0% 100%;
+
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 25% 88%;
+    --input: 210 25% 90%;
+    --ring: 205 85% 32%;
+
+    --radius: 1rem;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(205 85% 32%) 0%, hsl(200 90% 45%) 60%, hsl(190 85% 55%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(25 95% 55%) 0%, hsl(35 100% 65%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(210 40% 98%) 100%);
+    --gradient-glass: linear-gradient(135deg, hsl(205 85% 32% / 0.08) 0%, hsl(200 90% 50% / 0.04) 100%);
+
+    /* Shadows */
+    --shadow-elegant: 0 20px 50px -12px hsl(205 85% 32% / 0.25);
+    --shadow-soft: 0 4px 20px -4px hsl(215 45% 12% / 0.08);
+    --shadow-glow: 0 0 40px hsl(200 90% 50% / 0.35);
+    --shadow-accent: 0 10px 30px -8px hsl(25 95% 55% / 0.4);
+
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 215 45% 8%;
+    --foreground: 210 40% 98%;
+    --card: 215 40% 11%;
+    --card-foreground: 210 40% 98%;
+    --popover: 215 40% 11%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 200 90% 55%;
+    --primary-foreground: 215 45% 8%;
+    --primary-glow: 195 95% 65%;
+    --secondary: 215 35% 18%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 215 35% 16%;
+    --muted-foreground: 215 18% 65%;
+    --accent: 25 95% 60%;
+    --accent-foreground: 215 45% 8%;
+    --success: 145 60% 50%;
+    --success-foreground: 215 45% 8%;
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 215 35% 20%;
+    --input: 215 35% 20%;
+    --ring: 200 90% 55%;
+  }
+
+  [dir="rtl"] body {
+    font-family: 'Tajawal', 'Inter', system-ui, sans-serif;
+  }
+  [dir="ltr"] body {
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased font-sans;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  #root {
+    @apply overflow-x-hidden;
+  }
+}
+
+@layer utilities {
+  .bg-gradient-hero { background: var(--gradient-hero); }
+  .bg-gradient-accent { background: var(--gradient-accent); }
+  .bg-gradient-card { background: var(--gradient-card); }
+  .bg-gradient-glass { background: var(--gradient-glass); }
+  .shadow-elegant { box-shadow: var(--shadow-elegant); }
+  .shadow-soft { box-shadow: var(--shadow-soft); }
+  .shadow-glow { box-shadow: var(--shadow-glow); }
+  .shadow-accent { box-shadow: var(--shadow-accent); }
+  .transition-smooth { transition: var(--transition-smooth); }
+  .transition-bounce { transition: var(--transition-bounce); }
+
+  .glass {
+    @apply backdrop-blur-xl bg-white/70 dark:bg-card/70 border border-white/20;
+  }
+  
+  .table-responsive {
+    @apply overflow-x-auto;
+  }
+}
+
+/* Live pulse for active buses */
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 hsl(var(--accent) / 0.7); }
+  70% { box-shadow: 0 0 0 16px hsl(var(--accent) / 0); }
+  100% { box-shadow: 0 0 0 0 hsl(var(--accent) / 0); }
+}
+.pulse-live {
+  animation: pulse-ring 2s infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.float { animation: float 4s ease-in-out infinite; }
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fade-up 0.6s cubic-bezier(0.4, 0, 0.2, 1) both; }
+
+/* Custom Leaflet marker styling */
+.leaflet-container {
+  font-family: inherit;
+  background: hsl(var(--muted));
+}
+[dir="rtl"] .leaflet-popup-content {
+  text-align: right;
+  direction: rtl;
+}
+[dir="ltr"] .leaflet-popup-content {
+  text-align: left;
+  direction: ltr;
+}
+.bus-marker {
+  background: transparent !important;
+  border: none !important;
+}
+
+/* User GPS dot on map */
+@keyframes user-location-pulse {
+  0% {
+    transform: scale(0.65);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+.user-location-marker {
+  background: transparent !important;
+  border: none !important;
+}
+.user-location-marker .user-location-ring {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(37, 99, 235, 0.35);
+  animation: user-location-pulse 2s ease-out infinite;
+}
+.user-location-marker .user-location-dot {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #2563eb;
+  border: 3px solid white;
+  box-shadow: 0 2px 10px rgba(37, 99, 235, 0.55);
+}
+html.eco .user-location-ring {
+  animation: none !important;
+}
+
+/* Eco-Mode: kill heavy effects to save bandwidth + CPU */
+html.eco .pulse-live,
+html.eco .float,
+html.eco .fade-up { animation: none !important; }
+html.eco .blur-3xl { filter: none !important; opacity: 0.15 !important; }
+html.eco .bg-gradient-hero { background: hsl(var(--primary)) !important; }
+html.eco .shadow-glow,
+html.eco .shadow-elegant,
+html.eco .shadow-accent { box-shadow: none !important; }
+html.eco .backdrop-blur-xl,
+html.eco .backdrop-blur { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+html.eco [style*="pulse-ring"] { animation: none !important; }
